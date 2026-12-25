@@ -1,0 +1,31 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v3
+
+    - name: Set up JDK 11
+      uses: actions/setup-java@v3
+      with:
+        distribution: 'temurin'
+        java-version: '11'
+
+    - name: Setup Android SDK
+      uses: android-actions/setup-android@v2
+
+    - name: Build Debug APK using Gradle
+      working-directory: ./workspace/bible-kotlin
+      run: |
+        gradle init --type basic --dsl kotlin --test-framework none --project-name bible-app --unattended || true
+        # Si gradle wrapper n'est pas présent, on utilise gradle global ou gradle installé par l'action
+        gradle wrapper --gradle-version 7.5 || true
+        ./gradlew assembleDebug || gradle assembleDebug
