@@ -27,5 +27,5 @@ jobs:
       working-directory: ./workspace/bible-kotlin
       run: |
         echo "Building Bible Android App in Kotlin"
-        chmod +x gradlew || true
-        ./gradlew assembleDebug || gradle assembleDebug
+        gradle wrapper
+        ./gradlew assembleDebug
