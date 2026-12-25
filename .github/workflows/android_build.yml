@@ -19,14 +19,13 @@ jobs:
         distribution: 'temurin'
         java-version: '17'
 
-    - name: Set SKIP_JDK_VERSION_CHECK
-      run: echo "SKIP_JDK_VERSION_CHECK=true" >> $GITHUB_ENV
-
-    - name: Setup Android SDK
-      uses: android-actions/setup-android@v2
+    - name: Accept Android SDK licenses
+      run: |
+        yes | sudo ${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager --licenses || true
 
     - name: Build Debug APK
       working-directory: ./workspace/bible-kotlin
       run: |
         echo "Building Bible Android App in Kotlin"
-        ls -la
+        chmod +x gradlew || true
+        ./gradlew assembleDebug || gradle assembleDebug
